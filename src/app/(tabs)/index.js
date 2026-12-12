@@ -1,17 +1,29 @@
-import { Text, View, StyleSheet } from "react-native";
+import { useEffect, useState } from "react";
+import { ActivityIndicator, FlatList, Text } from "react-native";
+
+const API = "https://api.tvmaze.com/shows";
 
 export default function Index() {
+  const [series, setSeries] = useState(null);
+
+  useEffect(() => {
+    async function charger() {
+      const reponse = await fetch(API);
+      const data = await reponse.json();
+      setSeries(data);
+    }
+    charger();
+  }, []);
+
+  if (series === null) {
+    return <ActivityIndicator size="large" style={{ flex: 1 }} />;
+  }
+
   return (
-    <View style={styles.container}>
-      <Text>Edit src/app/index.tsx to edit this screen.</Text>
-    </View>
+    <FlatList
+      data={series}
+      keyExtractor={(item) => String(item.id)}
+      renderItem={({ item }) => <Text>{item.name}</Text>}
+    />
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-});
