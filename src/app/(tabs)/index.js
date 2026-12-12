@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, Text, TextInput, View } from "react-native";
+import SerieCard from "../../components/SerieCard";
 
 const API = "https://api.tvmaze.com/shows";
 
@@ -35,7 +36,8 @@ export default function Index() {
       <FlatList
         data={visibles}
         keyExtractor={(item) => String(item.id)}
-        renderItem={({ item }) => <Text>{item.name}</Text>}
+        renderItem={({ item }) => <SerieCard serie={item} />}
+        contentContainerStyle={{ gap: 10, padding: 12 }}
         ListEmptyComponent={<Text>Aucune série trouvée</Text>}
       />
     </View>
