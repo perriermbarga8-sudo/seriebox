@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, Text } from "react-native";
+import { ActivityIndicator, FlatList, Text, TextInput, View } from "react-native";
 
 const API = "https://api.tvmaze.com/shows";
 
 export default function Index() {
   const [series, setSeries] = useState(null);
+  const [recherche, setRecherche] = useState("");
 
   useEffect(() => {
     async function charger() {
@@ -19,11 +20,24 @@ export default function Index() {
     return <ActivityIndicator size="large" style={{ flex: 1 }} />;
   }
 
+  const visibles = series.filter((s) =>
+    s.name.toLowerCase().includes(recherche.toLowerCase())
+  );
+
   return (
-    <FlatList
-      data={series}
-      keyExtractor={(item) => String(item.id)}
-      renderItem={({ item }) => <Text>{item.name}</Text>}
-    />
+    <View style={{ flex: 1 }}>
+      <TextInput
+        style={{ borderWidth: 1, borderRadius: 10, padding: 10, margin: 12 }}
+        placeholder="Rechercher une série"
+        value={recherche}
+        onChangeText={setRecherche}
+      />
+      <FlatList
+        data={visibles}
+        keyExtractor={(item) => String(item.id)}
+        renderItem={({ item }) => <Text>{item.name}</Text>}
+        ListEmptyComponent={<Text>Aucune série trouvée</Text>}
+      />
+    </View>
   );
 }
