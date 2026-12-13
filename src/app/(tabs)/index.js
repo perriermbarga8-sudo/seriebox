@@ -1,5 +1,6 @@
+import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, FlatList, Pressable, Text, TextInput, View } from "react-native";
 import SerieCard from "../../components/SerieCard";
 
 const API = "https://api.tvmaze.com/shows";
@@ -36,7 +37,11 @@ export default function Index() {
       <FlatList
         data={visibles}
         keyExtractor={(item) => String(item.id)}
-        renderItem={({ item }) => <SerieCard serie={item} />}
+        renderItem={({ item }) => (
+          <Pressable onPress={() => router.push(`/serie/${item.id}`)}>
+            <SerieCard serie={item} />
+          </Pressable>
+        )}
         contentContainerStyle={{ gap: 10, padding: 12 }}
         ListEmptyComponent={<Text>Aucune série trouvée</Text>}
       />
