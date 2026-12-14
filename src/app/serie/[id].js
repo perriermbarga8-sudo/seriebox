@@ -1,10 +1,12 @@
 import { Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Image, ScrollView, StyleSheet, Text } from "react-native";
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text } from "react-native";
+import { useMaListe } from "../../context/MaListeContext";
 
 export default function FicheSerie() {
   const { id } = useLocalSearchParams();
   const [serie, setSerie] = useState(null);
+  const { ajouter, retirer, estDansLaListe } = useMaListe();
 
   useEffect(() => {
     async function charger() {
@@ -36,6 +38,17 @@ export default function FicheSerie() {
 
       <Text style={styles.titre}>{serie.name}</Text>
 
+      <Pressable
+        style={styles.bouton}
+        onPress={() =>
+          estDansLaListe(serie.id) ? retirer(serie.id) : ajouter(serie)
+        }
+      >
+        <Text style={styles.boutonTexte}>
+          {estDansLaListe(serie.id) ? "✓ Dans ma liste" : "+ À regarder"}
+        </Text>
+      </Pressable>
+
       <Text style={styles.info}>
         Note : {serie.rating && serie.rating.average ? serie.rating.average : "N/A"}
       </Text>
@@ -63,6 +76,17 @@ const styles = StyleSheet.create({
   titre: {
     fontSize: 26,
     fontWeight: "bold",
+  },
+  bouton: {
+    backgroundColor: "#2563eb",
+    padding: 12,
+    borderRadius: 24,
+    alignItems: "center",
+  },
+  boutonTexte: {
+    color: "white",
+    fontWeight: "bold",
+    fontSize: 16,
   },
   info: {
     fontSize: 16,
